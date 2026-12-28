@@ -13,16 +13,16 @@ classificatore addestrato su finestre centrali di 10, 20, 40 e 60 nucleotidi.
 
 | File | Cosa contiene |
 |---|---|
-| `report.pdf` | la relazione |
-| `src/analisi.py` | tutto il codice, dalla lettura dei dati alle figure |
+| `relazione.pdf` | la relazione |
+| `analisi.py` | tutto il codice, dalla lettura dei dati alle figure |
 | `requirements.txt` | le versioni delle librerie usate |
-| `data/` | il dataset originale scaricato da UCI |
-| `results/profili_per_posizione.csv` | frequenze, entropia e informazione per classe e posizione |
-| `results/risultati_finestre.csv` | F1 per finestra e per fold, fold raggruppati per voce GenBank |
-| `results/risultati_fold_casuali.csv` | F1 macro per finestra e per fold, fold casuali |
-| `results/figura1_profili.png` | profili per posizione |
-| `results/figura2_finestre.png` | F1 per ampiezza della finestra |
-| `results/output_completo.txt` | tutto quello che lo script stampa |
+| `dati/` | il dataset originale scaricato da UCI |
+| `profili_per_posizione.csv` | frequenze, entropia e informazione per classe e posizione |
+| `risultati_finestre.csv` | F1 per finestra e per fold, fold raggruppati per voce GenBank |
+| `risultati_fold_casuali.csv` | F1 macro per finestra e per fold, fold casuali |
+| `figura1_profili.png` | profili per posizione |
+| `figura2_finestre.png` | F1 per ampiezza della finestra |
+| `output_completo.txt` | tutto quello che lo script stampa |
 
 ## Dati
 
@@ -31,9 +31,9 @@ classificatore addestrato su finestre centrali di 10, 20, 40 e 60 nucleotidi.
 - **Licenza:** CC BY 4.0
 - **Contenuto:** 3190 sequenze di 60 nucleotidi (767 EI, 768 IE, 1655 N)
 
-I dati sono già nella cartella `data/`. Per scaricarli di nuovo: aprire la pagina
-del dataset, premere *Download* ed estrarre i file in `data/`. Lo script legge
-solo `data/splice.data`.
+I dati sono già nella cartella `dati/`. Per scaricarli di nuovo: aprire la pagina
+del dataset, premere *Download* ed estrarre i file in `dati/`. Lo script legge
+solo `dati/splice.data`.
 
 ## Come rifare l'esperimento
 
@@ -41,7 +41,7 @@ Serve Python 3 (provato con Python 3.14). Dalla cartella del progetto:
 
 ```bash
 pip install -r requirements.txt
-python src/analisi.py > results/output_completo.txt
+python analisi.py > output_completo.txt
 ```
 
 Lo script impiega qualche minuto e riscrive i tre file CSV e le due figure. Il seme
