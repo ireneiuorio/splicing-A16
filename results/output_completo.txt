@@ -299,3 +299,6 @@ guadagno da 10 a 40 nt, classe per classe, sugli stessi fold:
 
 sequenze di test con una quasi copia nel training (al massimo 6 lettere diverse su 60):
   158 su 3004  (5.3%)
+
+sequenze N da voci GenBank che contengono anche una giunzione:
+  236 su 1653
