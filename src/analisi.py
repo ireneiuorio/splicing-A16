@@ -546,3 +546,10 @@ for tr, te in fold:
         if (lettere[tr] != lettere[i]).sum(axis=1).min() <= 6:
             quasi += 1
 print(f"  {quasi} su {len(pulito)}  ({quasi / len(pulito):.1%})")
+
+
+
+voci_giunzione = set(gruppi[y != "N"])
+n_con_giunzione = sum(v in voci_giunzione for v in gruppi[y == "N"])
+print("\nsequenze N da voci GenBank che contengono anche una giunzione:")
+print(f"  {n_con_giunzione} su {(y == 'N').sum()}")
