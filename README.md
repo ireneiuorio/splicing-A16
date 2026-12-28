@@ -1,59 +1,5 @@
-# Informazione posizionale nello splicing
-
-Assignment A16, corso di Strumenti formali per la bioinformatica
-Irene Iuorio, matricola NF22500381, gruppo BioBit
-
-**Domanda:** l'informazione discriminante si concentra intorno alla giunzione?
-
-L'esperimento misura dove si trova l'informazione in sequenze di DNA di 60
-nucleotidi, in due modi: con l'entropia per posizione e con la F1 macro di un
-classificatore addestrato su finestre centrali di 10, 20, 40 e 60 nucleotidi.
-
-## Contenuto
-
-| File | Cosa contiene |
-|---|---|
-| `relazione.pdf` | la relazione |
-| `analisi.py` | tutto il codice, dalla lettura dei dati alle figure |
-| `requirements.txt` | le versioni delle librerie usate |
-| `dati/` | il dataset originale scaricato da UCI |
-| `profili_per_posizione.csv` | frequenze, entropia e informazione per classe e posizione |
-| `risultati_finestre.csv` | F1 per finestra e per fold, fold raggruppati per voce GenBank |
-| `risultati_fold_casuali.csv` | F1 macro per finestra e per fold, fold casuali |
-| `figura1_profili.png` | profili per posizione |
-| `figura2_finestre.png` | F1 per ampiezza della finestra |
-| `output_completo.txt` | tutto quello che lo script stampa |
-
-## Dati
-
-- **Dataset:** Molecular Biology (Splice-junction Gene Sequences), UCI Machine
-  Learning Repository, <https://doi.org/10.24432/C5M888>
-- **Licenza:** CC BY 4.0
-- **Contenuto:** 3190 sequenze di 60 nucleotidi (767 EI, 768 IE, 1655 N)
-
-I dati sono già nella cartella `dati/`. Per scaricarli di nuovo: aprire la pagina
-del dataset, premere *Download* ed estrarre i file in `dati/`. Lo script legge
-solo `dati/splice.data`.
-
-## Come rifare l'esperimento
-
-Serve Python 3 (provato con Python 3.14). Dalla cartella del progetto:
-
-```bash
-pip install -r requirements.txt
-python analisi.py > output_completo.txt
-```
-
-Lo script impiega qualche minuto e riscrive i tre file CSV e le due figure. Il seme
-casuale è fissato a 0.
-
-## Cosa fa lo script
-
-1. **Diagnosi:** conta duplicati, etichette in conflitto e simboli ambigui.
-2. **Pulizia:** tiene una sola copia delle sequenze ripetute ed esclude le due righe
-   con la stessa sequenza e etichette diverse. Restano 3004 sequenze.
-3. **Codifica:** one-hot, con i simboli ambigui divisi fra le basi possibili.
-4. **Profili:** frequenze ed entropia per posizione nelle tre classi.
+Last login: Sun Dec 27 23:07:42 on ttys000
+(base) ireneiuorio@MacBook-Pro-di-Irene ~ % >....                               
 5. **Classificazione:** regressione logistica su finestre di 10, 20, 40 e 60
    nucleotidi, con gli stessi 5 fold raggruppati per voce GenBank. Il parametro `C` è
    scelto solo sui dati di addestramento.
@@ -72,3 +18,18 @@ casuale è fissato a 0.
 L'informazione è concentrata intorno alla giunzione, ma in modo diverso nei due siti:
 per raccoglierne il 90% servono 20 nucleotidi nel donatore (EI) e 34 nell'accettore
 (IE).
+
+zsh: parse error near `|'
+(base) ireneiuorio@MacBook-Pro-di-Irene ~ % cd ~/progetto-A16
+grep -n "report.pdf\|src/\|data/" README.md
+pbcopy < README.md
+16:| `report.pdf` | la relazione |
+17:| `src/analisi.py` | tutto il codice, dalla lettura dei dati alle figure |
+18:| `src/figura_frequenze.py` | la figura con le frequenze dei nucleotidi |
+20:| `data/` | il dataset originale scaricato da UCI |
+36:I dati sono già nella cartella `data/`. Per scaricarli di nuovo: aprire la pagina
+37:del dataset, premere *Download* ed estrarre i file in `data/`. Lo script legge
+38:solo `data/splice.data`.
+46:python src/analisi.py > results/output_completo.txt
+47:python src/figura_frequenze.py
+(base) ireneiuorio@MacBook-Pro-di-Irene progetto-A16 % 
