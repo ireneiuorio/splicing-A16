@@ -463,7 +463,7 @@ ax.text(62, g_voce["mean"].iloc[-1] + 0.0022, "fold per voce",
         color=ROSA["EI"], fontsize=8, va="center")
 ax.text(62, g_cas["mean"].iloc[-1] - 0.0024, "fold casuali",
         color="#757575", fontsize=8, va="center")
-ax.annotate("con 1/6 della sequenza\nsi perde 1 punto", (10, 0.9425), (17, 0.9315),
+ax.annotate("con 1/6 della sequenza\nsi perde meno di 1 punto", (10, 0.9425), (17, 0.9315),
             fontsize=7.5, color="#757575",
             arrowprops=dict(arrowstyle="-", color="#757575", lw=0.6))
 ax.set_xticks(FINESTRE)
