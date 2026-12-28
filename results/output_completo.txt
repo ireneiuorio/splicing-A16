@@ -1,0 +1,301 @@
+
+==================================================
+DIAGNOSI
+==================================================
+
+righe coinvolte in duplicati: 310
+sequenze distinte che si ripetono: 125
+
+sequenze con etichette discordi: 1
+                    nome classe
+HUMCYPIIE-ACCEPTOR-12121     IE
+     HUMCYPIIE-NEG-12121      N
+
+simboli presenti: {'C': 50300, 'A': 44487, 'G': 50245, 'T': 46308, 'N': 56, 'D': 2, 'R': 1, 'S': 1}
+sequenze con simboli ambigui: 15
+di che classe: {'N': 7, 'EI': 5, 'IE': 3}
+righe: 3190
+classe
+N     1655
+IE     768
+EI     767
+Name: count, dtype: int64
+lunghezze trovate: {60}
+
+prima riga:
+{'classe': 'EI', 'nome': 'ATRINS-DONOR-521', 'seq': 'CCAGCTGCATCACAGGAGGCCAGCGAGCAGGTCTGTTCCAAGGGCCTTCGAGCCAGTCTG'}
+
+la sequenza più ripetuta compare 5 volte:
+                   nome classe
+    HUMGH-ACCEPTOR-1572     IE
+ HUMGHCSA-ACCEPTOR-6465     IE
+HUMGHCSA-ACCEPTOR-43393     IE
+   HUMGHN-ACCEPTOR-1797     IE
+   HUMGHVA-ACCEPTOR-741     IE
+
+==================================================
+PULIZIA
+==================================================
+
+prima:  3190 righe
+dopo:   3004 righe
+rimosse: 186
+
+per classe dopo la pulizia:
+classe
+N     1653
+EI     679
+IE     672
+Name: count, dtype: int64
+
+perdita per classe:
+  EI: 767 -> 679  (88 rimosse, 11.5%)
+  IE: 768 -> 672  (96 rimosse, 12.5%)
+  N: 1655 -> 1653  (2 rimosse, 0.1%)
+
+==================================================
+CODIFICA
+==================================================
+
+forma della matrice X: (3004, 60, 4)
+ogni posizione somma a 1? True
+voci GenBank distinte: 1471
+
+prima sequenza, intorno alla giunzione:
+  pos -2  lettera A  ->  [1. 0. 0. 0.]
+  pos -1  lettera G  ->  [0. 0. 1. 0.]
+  pos +1  lettera G  ->  [0. 0. 1. 0.]
+  pos +2  lettera T  ->  [0. 0. 0. 1.]
+
+==================================================
+LATO A - ENTROPIA PER POSIZIONE
+==================================================
+
+EI   (n = 679)
+  informazione totale sulle 60 posizioni: 9.40 bit
+  le 5 posizioni piu' informative:
+    pos  +1:  1.97 bit   dominante G (99.7%)
+    pos  +2:  1.89 bit   dominante T (98.9%)
+    pos  +5:  1.16 bit   dominante G (85.2%)
+    pos  -1:  1.04 bit   dominante G (81.6%)
+    pos  +3:  0.73 bit   dominante A (48.7%)
+
+IE   (n = 672)
+  informazione totale sulle 60 posizioni: 10.22 bit
+  le 5 posizioni piu' informative:
+    pos  -1:  1.97 bit   dominante G (99.7%)
+    pos  -2:  1.95 bit   dominante A (99.6%)
+    pos  -3:  1.09 bit   dominante C (78.1%)
+    pos  -6:  0.50 bit   dominante C (45.8%)
+    pos  -5:  0.41 bit   dominante T (46.1%)
+
+N   (n = 1653)
+  informazione totale sulle 60 posizioni: 0.11 bit
+  le 5 posizioni piu' informative:
+    pos +19:  0.01 bit   dominante G (28.9%)
+    pos +21:  0.01 bit   dominante C (27.6%)
+    pos -17:  0.00 bit   dominante A (28.4%)
+    pos  -6:  0.00 bit   dominante G (27.9%)
+    pos -19:  0.00 bit   dominante C (27.8%)
+
+effetto atteso del campione finito, sulle 60 posizioni:
+  EI: 0.19 bit
+  IE: 0.19 bit
+  N: 0.08 bit
+
+==================================================
+LATO A - ASIMMETRIA EI / IE
+==================================================
+
+larghezza della finestra che cattura il 90% dell'informazione:
+  EI: 20 nt   (su 9.40 bit totali)
+  IE: 34 nt   (su 10.22 bit totali)
+
+frequenza di C o T nelle posizioni da -30 a -6:
+  EI: 0.488
+  IE: 0.700
+  N: 0.491
+  atteso per puro caso: 0.500
+
+quota dell'informazione catturata da ogni finestra:
+  finestra      EI       IE
+   10 nt       85.5%    56.1%
+   20 nt       90.0%    74.2%
+   40 nt       95.3%    94.0%
+   60 nt      100.0%   100.0%
+
+==================================================
+LATO B - CLASSIFICAZIONE PER FINESTRA
+==================================================
+
+verifica che addestramento e test non si tocchino:
+  fold 0: 2406 addestramento / 598 test | sequenze in comune 0 | voci in comune 0
+  fold 1: 2403 addestramento / 601 test | sequenze in comune 0 | voci in comune 0
+  fold 2: 2406 addestramento / 598 test | sequenze in comune 0 | voci in comune 0
+  fold 3: 2402 addestramento / 602 test | sequenze in comune 0 | voci in comune 0
+  fold 4: 2399 addestramento / 605 test | sequenze in comune 0 | voci in comune 0
+
+addestramento (circa un minuto)...
+  finestra 10 nt  ->  F1 macro 0.9425
+  finestra 20 nt  ->  F1 macro 0.9472
+  finestra 40 nt  ->  F1 macro 0.9524
+  finestra 60 nt  ->  F1 macro 0.9511
+
+riepilogo (media sui 5 fold):
+          f1_macro   f1_EI   f1_IE    f1_N
+finestra                                  
+10          0.9425  0.9434  0.9147  0.9696
+20          0.9472  0.9432  0.9269  0.9716
+40          0.9524  0.9469  0.9359  0.9744
+60          0.9511  0.9434  0.9378  0.9722
+
+==================================================
+CONTROLLO 1 - BASELINE A REGOLA FISSA
+==================================================
+
+quante sequenze hanno i motivi:
+  GT in +1,+2: 869
+  AG in -2,-1: 1132
+  tutti e due: 443
+
+voti, valutati sugli stessi fold del modello:
+  regola GT/AG, prima guardo GT: 0.8764
+  regola GT/AG, prima guardo AG: 0.7584
+  sempre la classe maggioritaria N:  0.2366
+  modello, finestra di 40 nt:        0.9524
+
+==================================================
+DA DOVE VENGONO GLI AG DI TROPPO?
+==================================================
+
+col_0  nessuno  solo AG  solo GT  tutti e due
+row_0                                        
+EI           5        3      336          335
+IE           4      568        0          100
+N         1437      118       90            8
+
+percentuale di ogni classe che ha AG in -2,-1:
+  EI:  49.8%
+  IE:  99.4%
+  N:   7.6%
+  atteso per puro caso:  6.2%
+
+le ultime tre lettere dell'esone nelle EI:
+  pos -3: C 39%,  A 32%
+  pos -2: A 58%,  G 15%
+  pos -1: G 82%,  A 8%
+
+==================================================
+CONTROLLO 2 - PERMUTAZIONE DELLE ETICHETTE
+==================================================
+
+uso C = 0.1, la piu' scelta dal modello vero a 40 nt
+100 permutazioni, ci vogliono alcuni minuti...
+  25/100
+  50/100
+  75/100
+  100/100
+
+F1 macro con etichette mescolate:  0.2745 +/- 0.0083
+la migliore delle 100 permutazioni: 0.2986
+F1 macro VERA:                      0.9524
+
+p empirico = 0.010
+
+==================================================
+CONTROLLO 3 - FOLD CASUALI
+==================================================
+
+con fold casuali, quante voci stanno sia in addestramento che in test:
+  fold 0: voci in comune 155
+  fold 1: voci in comune 149
+  fold 2: voci in comune 155
+  fold 3: voci in comune 144
+  fold 4: voci in comune 162
+
+addestramento con fold casuali, circa un minuto...
+  finestra 10 nt  ->  F1 macro 0.9426
+  finestra 20 nt  ->  F1 macro 0.9471
+  finestra 40 nt  ->  F1 macro 0.9484
+  finestra 60 nt  ->  F1 macro 0.9466
+
+confronto fra i due schemi:
+  finestra   per voce   casuali   differenza
+   10 nt      0.9425     0.9426     -0.0000
+   20 nt      0.9472     0.9471     +0.0001
+   40 nt      0.9524     0.9484     +0.0040
+   60 nt      0.9511     0.9466     +0.0046
+
+==================================================
+FIGURE
+==================================================
+salvata figura1_profili.png
+salvata figura2_finestre.png
+
+==================================================
+NUMERI PER LA RELAZIONE
+==================================================
+
+F1 macro, media e dev. standard sui 5 fold (fold per voce):
+            mean     std
+finestra                
+10        0.9425  0.0132
+20        0.9472  0.0120
+40        0.9524  0.0093
+60        0.9511  0.0074
+
+F1 macro, fold casuali:
+            mean     std
+finestra                
+10        0.9426  0.0105
+20        0.9471  0.0100
+40        0.9484  0.0077
+60        0.9466  0.0126
+
+F1 per classe, media e dev. standard:
+  --- EI ---
+            mean     std
+finestra                
+10        0.9434  0.0216
+20        0.9432  0.0123
+40        0.9469  0.0126
+60        0.9434  0.0139
+  --- IE ---
+            mean     std
+finestra                
+10        0.9147  0.0137
+20        0.9269  0.0213
+40        0.9359  0.0143
+60        0.9378  0.0112
+  --- N ---
+            mean     std
+finestra                
+10        0.9696  0.0082
+20        0.9716  0.0080
+40        0.9744  0.0072
+60        0.9722  0.0052
+
+confronti appaiati sugli stessi fold, riferimento 40 nt:
+  10 nt vs 40 nt:  differenza -0.0098   t = -2.82   p = 0.048
+  20 nt vs 40 nt:  differenza -0.0051   t = -2.08   p = 0.105
+  60 nt vs 40 nt:  differenza -0.0013   t = -0.39   p = 0.715
+
+valori di C scelti dalla ricerca interna:
+finestra
+10         [0.1, 0.1, 1.0, 1.0, 1.0]
+20         [0.1, 0.1, 0.1, 1.0, 1.0]
+40         [0.1, 0.1, 0.1, 0.1, 0.1]
+60    [0.01, 0.01, 0.01, 0.01, 0.01]
+
+==================================================
+VERIFICHE FINALI
+==================================================
+
+guadagno da 10 a 40 nt, classe per classe, sugli stessi fold:
+  EI: +0.0035   migliora in 4 fold su 5   t = 0.45   p = 0.673
+  IE: +0.0213   migliora in 5 fold su 5   t = 6.47   p = 0.003
+  N: +0.0048   migliora in 4 fold su 5   t = 1.93   p = 0.125
+  IE contro EI: +0.0178   t = 2.40   p = 0.075
+
+sequenze di test con una quasi copia nel training (al massimo 6 lettere diverse su 60):
+  158 su 3004  (5.3%)
